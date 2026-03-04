@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #f8fafc;
+    /* Slate 50 */
+    --panel-bg: #ffffff;
+    /* White */
+    --panel-border: #e2e8f0;
+    /* Slate 200 */
+    --text-main: #0f172a;
+    /* Slate 900 */
+    --text-muted: #64748b;
+    /* Slate 500 */
+
+    /* Yellow accents */
+    --accent-primary: #eab308;
+    /* Yellow 500 */
+    --accent-hover: #ca8a04;
+    /* Yellow 600 */
+    --accent-light: #fef08a;
+    /* Yellow 200 */
+
+    --board-bg: #1e293b;
+    /* Slate 800 */
+    --board-border: #334155;
+    /* Slate 700 */
+    --answer-bg: #f1f5f9;
+    /* Slate 100 */
+    --answer-hidden: #cbd5e1;
+    /* Slate 300 */
+    --answer-revealed-bg: #eab308;
+    /* Yellow 500 */
+    --answer-revealed-text: #0f172a;
+    /* Slate 900 */
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .title-font {
+    font-family: 'Poppins', -apple-system, sans-serif;
+    font-weight: 700;
+  }
+
+  .clean-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  }
+
+  .game-board {
+    background: var(--board-bg);
+    border: 4px solid var(--board-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+}

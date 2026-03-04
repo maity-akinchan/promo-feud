@@ -1,0 +1,152 @@
+[
+    {
+        "id": 1,
+        "question": "Name a reason someone might be late for work",
+        "answers": [
+            {
+                "text": "Traffic",
+                "points": 40
+            },
+            {
+                "text": "Overslept",
+                "points": 25
+            },
+            {
+                "text": "Car trouble",
+                "points": 15
+            },
+            {
+                "text": "Bus/Train delay",
+                "points": 10
+            },
+            {
+                "text": "Weather",
+                "points": 5
+            },
+            {
+                "text": "Sick kids",
+                "points": 5
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "question": "Name something you might find in a desk drawer",
+        "answers": [
+            {
+                "text": "Pens",
+                "points": 35
+            },
+            {
+                "text": "Paperclips",
+                "points": 20
+            },
+            {
+                "text": "Stapler",
+                "points": 15
+            },
+            {
+                "text": "Sticky notes",
+                "points": 10
+            },
+            {
+                "text": "Snacks",
+                "points": 10
+            },
+            {
+                "text": "Rubber bands",
+                "points": 10
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "question": "Name a popular pizza topping",
+        "answers": [
+            {
+                "text": "Pepperoni",
+                "points": 45
+            },
+            {
+                "text": "Cheese",
+                "points": 20
+            },
+            {
+                "text": "Mushrooms",
+                "points": 15
+            },
+            {
+                "text": "Sausage",
+                "points": 10
+            },
+            {
+                "text": "Onions",
+                "points": 5
+            },
+            {
+                "text": "Pineapple",
+                "points": 5
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "question": "Name a superpower you'd love to have",
+        "answers": [
+            {
+                "text": "Flying",
+                "points": 35
+            },
+            {
+                "text": "Invisibility",
+                "points": 25
+            },
+            {
+                "text": "Mind reading",
+                "points": 15
+            },
+            {
+                "text": "Teleportation",
+                "points": 10
+            },
+            {
+                "text": "Super strength",
+                "points": 10
+            },
+            {
+                "text": "Time travel",
+                "points": 5
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "question": "Name an animal people often keep as a pet",
+        "answers": [
+            {
+                "text": "Dog",
+                "points": 45
+            },
+            {
+                "text": "Cat",
+                "points": 35
+            },
+            {
+                "text": "Fish",
+                "points": 10
+            },
+            {
+                "text": "Bird",
+                "points": 5
+            },
+            {
+                "text": "Hamster",
+                "points": 3
+            },
+            {
+                "text": "Snake",
+                "points": 2
+            }
+        ]
+    }
+]
