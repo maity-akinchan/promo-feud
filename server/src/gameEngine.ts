@@ -18,7 +18,7 @@ export interface RevealedAnswer extends Answer {
     hint?: string;
 }
 
-export type GamePhase = 'WAITING_FOR_PLAYERS' | 'ROUND_ACTIVE' | 'ROUND_OVER';
+export type GamePhase = 'LOBBY' | 'ROUND_ACTIVE' | 'ROUND_OVER';
 
 export interface GameState {
     phase: GamePhase;
@@ -40,7 +40,7 @@ export class GameEngine {
     private questions: Question[] = [];
     private currentQuestionIndex: number = 0;
     private revealedAnswers: Set<number> = new Set();
-    private phase: GamePhase = 'ROUND_ACTIVE';
+    private phase: GamePhase = 'LOBBY';
     // Track how many letters have been revealed as hints per answer index
     private hintLetters: Map<number, number> = new Map();
 
@@ -158,6 +158,19 @@ export class GameEngine {
             }
         }
         return false;
+    }
+
+    public startGame(): boolean {
+        if (this.phase !== 'LOBBY') return false;
+        this.phase = 'ROUND_ACTIVE';
+        if (this.onPhaseChange) this.onPhaseChange(this.phase);
+        return true;
+    }
+
+    public skipQuestion() {
+        if (this.phase === 'ROUND_ACTIVE') {
+            this.triggerRoundOver();
+        }
     }
 
     private triggerRoundOver() {

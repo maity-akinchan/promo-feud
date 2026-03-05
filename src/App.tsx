@@ -6,6 +6,7 @@ import { Leaderboard } from './components/Leaderboard';
 import { GameInput } from './components/GameInput';
 import { RegistrationScreen } from './components/RegistrationScreen';
 import { IntermissionScreen } from './components/IntermissionScreen';
+import { LobbyScreen } from './components/LobbyScreen';
 import { Layers } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -16,10 +17,11 @@ export interface Player {
 }
 
 export interface GameState {
-  phase: 'WAITING_FOR_PLAYERS' | 'ROUND_ACTIVE' | 'ROUND_OVER';
+  phase: 'LOBBY' | 'ROUND_ACTIVE' | 'ROUND_OVER';
   question: string;
   answers: Answer[];
   leaderboard: Player[];
+  playerCount: number;
 }
 
 function App() {
@@ -74,26 +76,31 @@ function App() {
     socket.emit('submit_guess', guess);
   };
 
-  const handleHint = () => {
-    socket.emit('request_hint');
-  };
-
   if (!gameState) {
     return (
-      <div className="flex items-center justify-center min-h-screen text-2xl animate-pulse text-blue-500 font-bold bg-[#07050a]">
+      <div className="flex items-center justify-center h-screen text-2xl animate-pulse text-blue-500 font-bold bg-[#07050a]">
         Connecting to Game Server...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex flex-col relative bg-[#07050a] text-white">
+    <div className="h-screen flex flex-col relative bg-[#07050a] text-white overflow-hidden">
+      {/* Step 1: Registration (before everything) */}
       <AnimatePresence>
         {!hasJoined && (
           <RegistrationScreen onSubmitName={handleNameSubmit} />
         )}
       </AnimatePresence>
 
+      {/* Step 2: Lobby (after registration, before quiz starts) */}
+      <AnimatePresence>
+        {hasJoined && gameState.phase === 'LOBBY' && (
+          <LobbyScreen playerName={playerName} playerCount={gameState.playerCount} />
+        )}
+      </AnimatePresence>
+
+      {/* Step 3: Intermission between rounds */}
       <AnimatePresence>
         {gameState.phase === 'ROUND_OVER' && hasJoined && (
           <IntermissionScreen
@@ -104,7 +111,8 @@ function App() {
         )}
       </AnimatePresence>
 
-      <div className={`flex flex-col p-3 md:p-4 lg:p-6 max-w-7xl mx-auto gap-3 lg:gap-4 transition-all w-full h-screen overflow-hidden ${!hasJoined || gameState.phase === 'ROUND_OVER' ? 'blur-md pointer-events-none' : ''}`}>
+      {/* Game UI (blurred when lobby/registration/intermission is showing) */}
+      <div className={`flex flex-col p-3 md:p-4 lg:p-6 max-w-7xl mx-auto gap-3 lg:gap-4 transition-all w-full h-screen overflow-hidden ${!hasJoined || gameState.phase !== 'ROUND_ACTIVE' ? 'blur-md pointer-events-none' : ''}`}>
         <header className="flex flex-col md:flex-row justify-between items-center clean-panel p-3 lg:px-6 shrink-0">
           <h1 className="title-font text-3xl md:text-4xl font-bold tracking-tight text-white flex items-center gap-3">
             <div className="bg-[#1a1625] p-2 rounded-lg border border-[#2a2444] shadow-[0_0_15px_rgba(59,130,246,0.2)]">
@@ -131,7 +139,7 @@ function App() {
                   scale: 1,
                   opacity: 1,
                   y: -50,
-                  x: feedback.type === 'wrong' ? [-10, 10, -10, 10, 0] : 0 // Shake effect for wrong
+                  x: feedback.type === 'wrong' ? [-10, 10, -10, 10, 0] : 0
                 }}
                 exit={{ scale: 0, opacity: 0 }}
                 transition={{ duration: 0.3 }}
@@ -153,7 +161,7 @@ function App() {
 
           <div className="lg:col-span-2 flex flex-col gap-3 lg:gap-4 min-h-0">
             <FeudBoard question={gameState.question} answers={gameState.answers} />
-            <GameInput onSubmit={handleGuess} onHint={handleHint} />
+            <GameInput onSubmit={handleGuess} />
           </div>
 
           <div className="lg:col-span-1 min-h-0">
@@ -166,3 +174,4 @@ function App() {
 }
 
 export default App;
+

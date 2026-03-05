@@ -26,7 +26,7 @@ interface Player {
 const players: Record<string, Player> = {};
 
 // Hook into engine state changes
-gameEngine.onPhaseChange = (phase) => {
+gameEngine.onPhaseChange = (_phase) => {
     emitGameState();
 };
 
@@ -68,10 +68,22 @@ io.on('connection', (socket) => {
         }
     });
 
-    socket.on('request_hint', () => {
+    // Admin controls
+    socket.on('admin_start_game', () => {
+        if (gameEngine.startGame()) {
+            console.log('Admin started the game');
+        }
+    });
+
+    socket.on('admin_hint', () => {
         if (gameEngine.revealHint()) {
             emitGameState();
         }
+    });
+
+    socket.on('admin_skip_question', () => {
+        gameEngine.skipQuestion();
+        console.log('Admin skipped the question');
     });
 
     socket.on('disconnect', () => {
@@ -83,13 +95,16 @@ io.on('connection', (socket) => {
 
 function emitGameState() {
     const leaderboard = Object.values(players)
-        .filter(p => p.name !== '') // Only show registered players
+        .filter(p => p.name !== '')
         .sort((a, b) => b.score - a.score)
         .slice(0, 10);
 
+    const playerCount = Object.values(players).filter(p => p.name !== '').length;
+
     io.emit('game_state', {
         ...gameEngine.getGameState(),
-        leaderboard
+        leaderboard,
+        playerCount
     });
 }
 
@@ -97,3 +112,4 @@ const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => {
     console.log(`Server listening on port ${PORT}`);
 });
+

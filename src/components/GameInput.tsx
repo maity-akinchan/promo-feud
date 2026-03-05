@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Send, Lightbulb } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-export function GameInput({ onSubmit, onHint }: { onSubmit: (guess: string) => void, onHint: () => void }) {
+export function GameInput({ onSubmit }: { onSubmit: (guess: string) => void }) {
     const [guess, setGuess] = useState('');
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -16,14 +16,6 @@ export function GameInput({ onSubmit, onHint }: { onSubmit: (guess: string) => v
     return (
         <div className="clean-panel p-3 mt-auto shrink-0">
             <form onSubmit={handleSubmit} className="flex gap-3">
-                <button
-                    type="button"
-                    onClick={onHint}
-                    className="bg-[#1e1a30] border border-[#2a2444] text-[#94a3b8] hover:text-yellow-400 hover:border-yellow-500/50 p-3 rounded-lg transition-colors flex items-center justify-center shrink-0 shadow-inner group"
-                    title="Request Hint"
-                >
-                    <Lightbulb className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                </button>
                 <input
                     type="text"
                     value={guess}
@@ -45,3 +37,4 @@ export function GameInput({ onSubmit, onHint }: { onSubmit: (guess: string) => v
         </div>
     );
 }
+
