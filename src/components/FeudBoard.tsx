@@ -1,47 +1,60 @@
-import classNames from 'classnames';
+import { motion, AnimatePresence } from 'framer-motion';
 
-interface Answer {
+export interface Answer {
     text: string;
     points: number;
     revealed: boolean;
+    hint?: string;
 }
 
-export function FeudBoard({ question, answers }: { question: string, answers: Answer[] }) {
-    return (
-        <div className="game-board p-6 md:p-10 flex flex-col items-center flex-1 w-full relative overflow-hidden">
-            {/* Decorative background accent */}
-            <div className="absolute top-0 left-0 w-full h-2 bg-yellow-500"></div>
+interface FeudBoardProps {
+    question: string;
+    answers: Answer[];
+}
 
-            <h2 className="title-font text-2xl md:text-3xl lg:text-4xl font-bold mb-8 md:mb-12 text-center text-white drop-shadow-sm px-4">
-                {question || "Waiting for question..."}
+export function FeudBoard({ question, answers }: FeudBoardProps) {
+    return (
+        <div className="game-board p-6 lg:p-10 flex flex-col items-center">
+            <h2 className="title-font text-3xl lg:text-5xl text-center mb-10 lg:mb-14 font-black tracking-tight drop-shadow-md text-white">
+                {question || 'Waiting for question...'}
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 w-full max-w-4xl">
-                {answers.map((ans, idx) => (
-                    <div key={idx} className="relative w-full h-16 md:h-20 group perspective-1000">
-                        <div className={classNames(
-                            "w-full h-full border rounded-lg shadow-sm flex items-center justify-between px-6 transition-all duration-300",
-                            ans.revealed
-                                ? "bg-[var(--answer-revealed-bg)] border-[var(--accent-hover)] text-[var(--answer-revealed-text)]"
-                                : "bg-[var(--answer-hidden)] border-[var(--board-border)]"
-                        )}>
-                            {ans.revealed ? (
-                                <>
-                                    <span className="text-xl md:text-2xl font-bold uppercase tracking-wider truncate mr-4 text-[var(--answer-revealed-text)]">
-                                        {ans.text}
-                                    </span>
-                                    <span className="text-xl md:text-2xl font-bold text-[var(--answer-revealed-text)] opacity-90">
-                                        {ans.points}
-                                    </span>
-                                </>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 w-full max-w-4xl">
+                {answers.map((answer, index) => (
+                    <div key={index} className="relative h-20 lg:h-24 rounded-lg overflow-hidden">
+                        <AnimatePresence mode="wait">
+                            {answer.revealed ? (
+                                <motion.div
+                                    key="revealed"
+                                    initial={{ rotateX: 90, opacity: 0 }}
+                                    animate={{ rotateX: 0, opacity: 1 }}
+                                    transition={{ duration: 0.5, ease: 'easeOut' }}
+                                    className="absolute inset-0 flex items-center justify-between bg-gradient-to-r from-blue-600 to-blue-500 text-white border-2 border-blue-400 px-6 lg:px-8 rounded-lg"
+                                    style={{ boxShadow: '0 0 20px rgba(37,99,235,0.4)' }}
+                                >
+                                    <span className="font-bold text-2xl lg:text-3xl uppercase tracking-wider">{answer.text}</span>
+                                    <span className="font-black text-3xl lg:text-4xl text-blue-100">{answer.points}</span>
+                                </motion.div>
                             ) : (
-                                <div className="w-full flex justify-center items-center">
-                                    <div className="w-10 h-10 rounded-full border-2 border-slate-400 flex items-center justify-center text-slate-500 font-bold bg-slate-200 shadow-inner">
-                                        {idx + 1}
-                                    </div>
-                                </div>
+                                <motion.div
+                                    key="hidden"
+                                    initial={{ opacity: 1 }}
+                                    exit={{ rotateX: -90, opacity: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                    className="absolute inset-0 flex items-center justify-center bg-[#1e1a30] border-2 border-[#2a2444] rounded-lg shadow-sm"
+                                >
+                                    {answer.hint ? (
+                                        <span className="text-yellow-400 font-black text-2xl lg:text-3xl animate-pulse tracking-widest">
+                                            {answer.hint}
+                                        </span>
+                                    ) : (
+                                        <span className="bg-[#0d0b14] w-12 h-12 lg:w-16 lg:h-16 rounded-full flex items-center justify-center border-2 border-[#2a2444] shadow-inner text-[#3c2a63] font-black text-xl lg:text-2xl">
+                                            {index + 1}
+                                        </span>
+                                    )}
+                                </motion.div>
                             )}
-                        </div>
+                        </AnimatePresence>
                     </div>
                 ))}
             </div>
