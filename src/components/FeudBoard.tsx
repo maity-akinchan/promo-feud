@@ -14,14 +14,14 @@ interface FeudBoardProps {
 
 export function FeudBoard({ question, answers }: FeudBoardProps) {
     return (
-        <div className="game-board p-6 lg:p-10 flex flex-col items-center">
-            <h2 className="title-font text-3xl lg:text-5xl text-center mb-10 lg:mb-14 font-black tracking-tight drop-shadow-md text-white">
+        <div className="game-board p-4 lg:p-6 flex flex-col items-center flex-1 min-h-0">
+            <h2 className="title-font text-2xl lg:text-4xl text-center mb-4 lg:mb-6 font-black tracking-tight drop-shadow-md text-white">
                 {question || 'Waiting for question...'}
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 w-full max-w-4xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-4 w-full max-w-4xl">
                 {answers.map((answer, index) => (
-                    <div key={index} className="relative h-20 lg:h-24 rounded-lg overflow-hidden">
+                    <div key={index} className="relative h-14 lg:h-18 rounded-lg overflow-hidden">
                         <AnimatePresence mode="wait">
                             {answer.revealed ? (
                                 <motion.div

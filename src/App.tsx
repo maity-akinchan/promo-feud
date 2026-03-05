@@ -104,8 +104,8 @@ function App() {
         )}
       </AnimatePresence>
 
-      <div className={`flex flex-col p-4 md:p-6 lg:p-8 max-w-7xl mx-auto gap-6 lg:gap-8 transition-all w-full min-h-screen ${!hasJoined || gameState.phase === 'ROUND_OVER' ? 'blur-md pointer-events-none' : ''}`}>
-        <header className="flex flex-col md:flex-row justify-between items-center clean-panel p-4 lg:px-8 mt-2">
+      <div className={`flex flex-col p-3 md:p-4 lg:p-6 max-w-7xl mx-auto gap-3 lg:gap-4 transition-all w-full h-screen overflow-hidden ${!hasJoined || gameState.phase === 'ROUND_OVER' ? 'blur-md pointer-events-none' : ''}`}>
+        <header className="flex flex-col md:flex-row justify-between items-center clean-panel p-3 lg:px-6 shrink-0">
           <h1 className="title-font text-3xl md:text-4xl font-bold tracking-tight text-white flex items-center gap-3">
             <div className="bg-[#1a1625] p-2 rounded-lg border border-[#2a2444] shadow-[0_0_15px_rgba(59,130,246,0.2)]">
               <Layers className="w-6 h-6 md:w-8 md:h-8 text-blue-400" />
@@ -122,7 +122,7 @@ function App() {
           </div>
         </header>
 
-        <main className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 relative">
+        <main className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-4 relative min-h-0">
           <AnimatePresence>
             {feedback && (
               <motion.div
@@ -151,12 +151,12 @@ function App() {
             )}
           </AnimatePresence>
 
-          <div className="lg:col-span-2 flex flex-col gap-6 lg:gap-8">
+          <div className="lg:col-span-2 flex flex-col gap-3 lg:gap-4 min-h-0">
             <FeudBoard question={gameState.question} answers={gameState.answers} />
             <GameInput onSubmit={handleGuess} onHint={handleHint} />
           </div>
 
-          <div className="lg:col-span-1 h-[400px] lg:h-auto">
+          <div className="lg:col-span-1 min-h-0">
             <Leaderboard data={gameState.leaderboard} currentId={socket.id || ''} />
           </div>
         </main>
